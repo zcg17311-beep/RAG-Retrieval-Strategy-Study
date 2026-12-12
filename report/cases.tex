@@ -1,0 +1,24 @@
+\heading{05}{从错例判断下一步改什么}
+
+\sub{三种具有不同原因的结果变化}
+\labeltext{精确实体优先}问题询问 1919 年 9 月 10 日协约国与德意志奥地利共和国的签约地点。BM25 找到该共和国的原文，答出“圣日耳曼昂莱”。BGE 把 1948 年的《布鲁塞尔条约》排第一，正确段落排第二，模型回答“无法确定”。主题接近，时间和缔约方却不一致。\hfill{\footnotesize DEV\_1009\_QUERY\_2}
+
+\labeltext{语义检索补救}“蒲葵一般生长在什么气候区？”的标注来源是《葵扇》。BM25 首段选中《美味牛肝菌》，原文排第四，即便多取两段也找不到。BGE 和 RRF 把原文排在首位，均答出“热带和亚热带”。这里改变排序方法比单纯增加深度更有效。\hfill{\footnotesize DEV\_564\_QUERY\_2}
+
+\labeltext{答案边界改变}问题问廖秋成在哪所学校担任系主任。BM25 单段回答“国立嘉义大学”，三段回答“国立嘉义大学森林学系”。后者保留了学校名，却因多出院系信息而失去 EM。不能仅据此判定模型受干扰后产生了事实错误。\hfill{\footnotesize DEV\_434\_QUERY\_2}
+
+\focus{直接提供原文仍有 49 题未通过 EM，其中 33 题的规范化预测包含至少一个完整参考串。包含不等于正确，例如列出多个互斥选项也可能包含答案。后续可打乱策略标签进行双人盲评，将“多写修饰语”“遗漏信息”和“事实错误”分开统计。}
+
+\sub{适用边界与复现说明}
+数据来自单一公开开发集，模型可能在预训练中见过部分内容。规范化去标点可能混淆小数，数字型标注转为字符串，未人工修正日期序列号。下一步可保留数值分隔符重算，并在改写问题和更大候选库上检验 BM25 的优势是否持续。
+
+Windows、Python 3.9.13、PyTorch 2.8.0、Transformers 4.57.6，RTX 5060 Laptop GPU。2,479 条实验记录对应 1,635 个唯一请求，成功响应共计输入 1,042,242、输出 9,556 tokens。使用 OpenAI Codex 辅助设计、编程、执行评测和撰写报告，DeepSeek 生成被评答案，评分由本地程序完成。
+
+\sub{参考文献与资源}
+{\small\setlength{\parskip}{1pt}
+[1] Lewis et al. \href{https://arxiv.org/abs/2005.11401}{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}. NeurIPS, 2020.\par
+[2] Cui et al. \href{https://aclanthology.org/D19-1600/}{A Span-Extraction Dataset for Chinese Machine Reading Comprehension}. 2019. \href{https://github.com/ymcui/cmrc2018}{数据集}\par
+[3] Robertson \& Zaragoza. \href{https://doi.org/10.1561/1500000019}{The Probabilistic Relevance Framework: BM25 and Beyond}. FnTIR, 2009.\par
+[4] BAAI. \href{https://huggingface.co/BAAI/bge-small-zh-v1.5}{bge-small-zh-v1.5 模型与编码说明}.\par
+[5] Cormack et al. \href{https://doi.org/10.1145/1571941.1572114}{Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods}. SIGIR, 2009.\par
+[6] DeepSeek. \href{https://api-docs.deepseek.com/}{API 文档}及\href{https://api-docs.deepseek.com/guides/thinking_mode}{思考模式参数说明}.\par}

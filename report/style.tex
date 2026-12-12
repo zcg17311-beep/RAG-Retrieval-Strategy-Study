@@ -1,0 +1,26 @@
+\documentclass[UTF8,zihao=-4,fontset=windows]{ctexart}
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,amsmath,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{182C46}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{muted}{HTML}{516681}
+\definecolor{rust}{HTML}{B24C20}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={不同 RAG 检索策略对大模型问答准确率的影响}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\sffamily 深度学习课程设计\quad / \quad 2026 秋季}
+\fancyhead[R]{\small\color{muted}\sffamily CMRC 2018 \quad + \quad DeepSeek Flash}
+\fancyfoot[L]{\small\color{muted}中文检索增强问答实验}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries \thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.25}
+\newcommand{\heading}[2]{\par{\color{sea}\sffamily\bfseries #1}\quad{\zihao{3}\bfseries #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{sea}\bfseries\zihao{4}#1}\par\nobreak}
+\newcommand{\note}[1]{{\small\color{muted}#1\par}}
+\newcommand{\focus}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\par\endgroup}
+\newcommand{\labeltext}[1]{{\bfseries\color{sea}#1}\quad}
+\renewcommand{\arraystretch}{1.24}
+\input{identity}
+\AtBeginDocument{\color{ink}}
